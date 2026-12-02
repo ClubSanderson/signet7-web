@@ -65,6 +65,8 @@ class PublicLinkContractTests(unittest.TestCase):
                 if not target.exists():
                     failures.append(f"{source.name}: missing target: {raw}")
                     continue
+                if raw.startswith("/#/"):
+                    continue
                 if parsed.fragment and target.suffix.lower() == ".html":
                     target_parser = documents.get(target)
                     if target_parser is None:

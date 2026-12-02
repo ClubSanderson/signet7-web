@@ -44,8 +44,8 @@ class WatchZipNotIphoneTests(unittest.TestCase):
                 self.assertNotIn("you're safe", html)
                 self.assertNotIn("App Store", html)
                 self.assertNotIn("Play Store", html)
-        self.assertIn("before you act", self.home)
-        self.assertIn("The last look before you act.", self.home)
+        self.assertIn("<h1>Akasha</h1>", self.home)
+        self.assertIn("install nothing", self.home.lower())
         self.assertNotIn("Watch on iPhone", self.home)
 
 

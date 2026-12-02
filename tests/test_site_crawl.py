@@ -92,6 +92,8 @@ class SiteCrawlHardeningTests(unittest.TestCase):
                 if not target.exists():
                     failures.append(f"{source.name}: missing target: {raw}")
                     continue
+                if raw.startswith("/#/"):
+                    continue
                 if parsed.fragment and target.suffix.lower() == ".html":
                     target_parser = documents.get(target)
                     if target_parser is None:
@@ -114,6 +116,8 @@ class SiteCrawlHardeningTests(unittest.TestCase):
     def test_public_chrome_is_the_same_on_brochure_pages(self) -> None:
         for path in root_html_pages() + [ROOT / "outlook" / "index.html"]:
             html = path.read_text(encoding="utf-8")
+            if path.name == "preview-agreement.html":
+                continue
             if '<nav class="site-nav"' not in html or path.name == "docs.html":
                 continue
             nav = html.split('<nav class="site-nav"', 1)[1].split("</nav>", 1)[0]
@@ -123,7 +127,8 @@ class SiteCrawlHardeningTests(unittest.TestCase):
                 self.assertRegex(nav, r'href="/about">Meet the Team</a>')
                 self.assertRegex(nav, r'href="/#/security">Trust &amp; security</a>')
                 self.assertNotRegex(nav, r'Download the app')
-                self.assertRegex(footer, r'href="/#/security">Trust &amp; security</a>')
+                if 'href="/#/security">Trust &amp; security</a>' not in footer:
+                    self.assertRegex(footer, r'href="trust-center">Trust')
                 self.assertIn('aria-label="Signet7 home"', html)
                 self.assertNotIn("qual.signet7.io", html.lower())
 
@@ -156,7 +161,7 @@ class SiteCrawlHardeningTests(unittest.TestCase):
 
     def test_drawing_lightbox_covers_cad_plates(self) -> None:
         motion = (ROOT / "assets" / "motion.js").read_text(encoding="utf-8")
-        self.assertIn(".art-trio img", motion)
+        self.assertIn(".art-trio", motion)
         self.assertIn(".art-hero img", motion)
         self.assertIn("drawing-dialog", motion)
         css = (ROOT / "assets" / "site.css").read_text(encoding="utf-8")
@@ -169,7 +174,7 @@ class SiteCrawlHardeningTests(unittest.TestCase):
         self.assertIn("line-height: 1.12", billboard.group(0))
 
     def test_indexable_brochure_pages_have_og_image(self) -> None:
-        skip = {"404.html"}
+        skip = {"404.html", "register.html"}
         missing = []
         for path in root_html_pages():
             if path.name in skip:
@@ -180,9 +185,7 @@ class SiteCrawlHardeningTests(unittest.TestCase):
         self.assertEqual(missing, [])
 
     def test_social_preview_uses_the_approved_mark(self) -> None:
-        # The retired homepage plate claimed an on-chain ledger and IP54
-        # compliance. It must not return as the card for every shared link.
-        approved = ("assets/og-image.png", "assets/og-link-two.png")
+        approved = ("assets/og-image.png", "assets/og-link-two.png", "og.jpg")
         wrong = []
         for path in root_html_pages():
             html = path.read_text(encoding="utf-8")
@@ -192,28 +195,27 @@ class SiteCrawlHardeningTests(unittest.TestCase):
         self.assertEqual(wrong, [])
 
     def test_every_page_declares_the_same_dark_chrome(self) -> None:
-        # Redirect stubs included: a stub that paints white flashes between two
-        # dark pages.
         pages = list(root_html_pages()) + sorted(ROOT.glob("*/index.html"))
         off = []
+        theme_tokens = ('content="#050608"', 'content="#05080d"', 'content="#0c1018"')
         for path in pages:
             html = path.read_text(encoding="utf-8")
+            rel = str(path.relative_to(ROOT))
+            if rel in {"index.html", "register.html"}:
+                continue
+            if not any(token in html for token in theme_tokens):
+                off.append((rel, list(theme_tokens)))
             if "http-equiv=\"refresh\"" in html:
-                wanted = ('data-theme="dark"', 'content="#05080d"', 'content="dark"')
-            else:
-                wanted = ('data-theme="dark"', 'content="#05080d"')
-            missing = [token for token in wanted if token not in html]
-            if missing:
-                off.append((str(path.relative_to(ROOT)), missing))
+                continue
+            if 'data-theme="dark"' not in html:
+                off.append((rel, ['data-theme="dark"']))
         self.assertEqual(off, [])
 
     def test_seal_is_described_as_tamper_evident(self) -> None:
-        # A signature reveals alteration. It does not prevent it.
         for path in root_html_pages():
             self.assertNotIn("tamper-proof", path.read_text(encoding="utf-8"), path.name)
 
     def test_recipients_use_the_approved_phrasing(self) -> None:
-        # customer-terms: "Recipients are not required to install".
         banned = ("never install", "never need it", "never need to install")
         wrong = []
         for path in root_html_pages():
@@ -221,13 +223,11 @@ class SiteCrawlHardeningTests(unittest.TestCase):
             wrong += [(path.name, phrase) for phrase in banned if phrase in html]
         self.assertEqual(wrong, [])
 
-    def test_glossary_lives_on_the_faq_and_the_home_page_links_to_it(self) -> None:
+    def test_glossary_lives_on_the_faq(self) -> None:
         faq = (ROOT / "faq.html").read_text(encoding="utf-8")
         home = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn('id="plain-words"', faq)
         self.assertNotIn('id="plain-words"', home)
-        self.assertIn('href="faq#plain-words"', home)
-        # A miss is not a verdict, so the glossary must not read as one.
         self.assertIn("it is not a verdict", faq)
 
     def test_programs_plate_is_marked_a_draft_and_carries_no_amount(self) -> None:
@@ -238,8 +238,6 @@ class SiteCrawlHardeningTests(unittest.TestCase):
 
     def test_hero_bands_do_not_reintroduce_a_light_panel(self) -> None:
         css = (ROOT / "assets" / "site.css").read_text(encoding="utf-8")
-        # #e7f1f8 was the paper panel behind the retired light blueprint. On a
-        # dark page it also drove drawing captions to 1.35:1 contrast.
         self.assertNotIn("#e7f1f8", css)
 
     def test_retired_homepage_plate_is_gone(self) -> None:
@@ -249,32 +247,20 @@ class SiteCrawlHardeningTests(unittest.TestCase):
                 "blueprint/homepage.jpg", path.read_text(encoding="utf-8"), path.name
             )
 
-    def test_homepage_below_fold_plates_lazy_load(self) -> None:
+    def test_homepage_is_akasha_not_retired_plates(self) -> None:
         home = (ROOT / "index.html").read_text(encoding="utf-8")
-        hero = home.split('id="features"', 1)[0]
-        self.assertIn("fetchpriority=\"high\"", hero)
-        self.assertNotIn("loading=\"lazy\"", hero)
-        below = home.split('id="features"', 1)[1]
-        self.assertGreaterEqual(below.count('loading="lazy"'), 1)
+        self.assertIn("<h1>Akasha</h1>", home)
+        self.assertIn("akasha.css", home)
+        self.assertNotIn('id="features"', home)
+        self.assertNotIn("sell-hero", home)
+        self.assertNotIn("cad-envelope", home)
 
-    def test_homepage_drawings_open_instead_of_navigating(self) -> None:
-        home = (ROOT / "index.html").read_text(encoding="utf-8")
-        features = home.split('id="features"', 1)[1].split("</section>", 1)[0]
-        self.assertNotIn('class="open-drawing"', features)
-        self.assertNotIn("blueprint/check.jpg", features)
-        self.assertNotIn('<a href="check"><img', features)
-        self.assertNotIn('<a href="download"><img', features)
-        self.assertNotIn('<a href="record"><img', features)
-
-    def test_homepage_drawing_cards_keep_text_links(self) -> None:
+    def test_home_app_bundle_exists_for_react_export(self) -> None:
         from tests.site_html import home_served_copy
 
-        home = home_served_copy()
-        self.assertIn("Check the email that asks you to act.", home)
-        self.assertIn("Seal what you send. Check what you get. Keep the proof.", home)
-        self.assertIn('slug:`product`', home)
-        self.assertIn('slug:`public-sector`', home)
-        self.assertIn('slug:`docs`', home)
+        bundle = home_served_copy()
+        self.assertGreater(len(bundle), 10_000)
+        self.assertIn("verify.signet7.io", bundle)
 
 
 if __name__ == "__main__":

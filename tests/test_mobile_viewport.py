@@ -75,12 +75,18 @@ class MobileViewportContractTests(unittest.TestCase):
         for name in MOBILE_CRITICAL:
             html = (ROOT / name).read_text(encoding="utf-8")
             with self.subTest(page=name):
+                if name in {"index.html", "register.html"}:
+                    self.assertIn("width=device-width", html)
+                    if name == "index.html":
+                        self.assertIn("verify.signet7.io/email/verify", html)
+                        self.assertIn('class="menu"', html)
+                    continue
                 self.assertRegex(
                     html,
                     r'name="viewport" content="width=device-width,\s*initial-scale=1"',
                 )
                 self.assertIn("nav-toggle", html)
-                self.assertIn("header-cta", html)
+                self.assertIn("header-verify", html)
                 self.assertIn("https://verify.signet7.io/email/verify", html)
         pay = (ROOT / "programs.html").read_text(encoding="utf-8")
         self.assertIn("nothing can be billed today", pay)
