@@ -129,7 +129,7 @@ class SiteCrawlHardeningTests(unittest.TestCase):
 
     def test_sitemap_covers_public_brochure_and_outlook(self) -> None:
         sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
-        skip = {"terms.html", "disclaimer.html", "404.html"}
+        skip = {"404.html"}
         for path in root_html_pages():
             if path.name in skip:
                 continue

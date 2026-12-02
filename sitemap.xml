@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://signet7.io/</loc><lastmod>2026-11-10</lastmod></url>
+  <url><loc>https://signet7.io/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://signet7.io/check</loc><lastmod>2026-09-04</lastmod></url>
   <url><loc>https://signet7.io/contact</loc><lastmod>2026-09-04</lastmod></url>
   <url><loc>https://signet7.io/feedback</loc><lastmod>2026-09-04</lastmod></url>
-  <url><loc>https://signet7.io/faq</loc><lastmod>2026-11-10</lastmod></url>
+  <url><loc>https://signet7.io/faq</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://signet7.io/scenarios</loc><lastmod>2026-09-04</lastmod></url>
   <url><loc>https://signet7.io/product</loc><lastmod>2026-09-04</lastmod></url>
   <url><loc>https://signet7.io/programs</loc><lastmod>2026-09-04</lastmod></url>
@@ -27,4 +27,7 @@
   <url><loc>https://signet7.io/drawings</loc><lastmod>2026-09-18</lastmod></url>
   <url><loc>https://signet7.io/public-sector</loc><lastmod>2026-09-20</lastmod></url>
   <url><loc>https://signet7.io/status</loc><lastmod>2026-09-20</lastmod></url>
+  <url><loc>https://signet7.io/terms</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://signet7.io/disclaimer</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://signet7.io/preview-agreement</loc><lastmod>2026-12-02</lastmod></url>
 </urlset>

@@ -6,8 +6,8 @@
       "@id": "https://signet7.io/#website",
       "url": "https://signet7.io/",
       "name": "Signet7",
-      "alternateName": "Akasha",
-      "description": "Signet7 checks whether the words in an important email still match the seal, and whether that sender is listed.",
+      "alternateName": ["Akasha", "Signet 7"],
+      "description": "Signet7 puts a cryptographic seal on an email. Anyone can check whether the wording still matches and whether the sender is listed.",
       "inLanguage": "en",
       "publisher": {
         "@id": "https://signet7.io/#organization"
@@ -17,6 +17,7 @@
       "@type": "Organization",
       "@id": "https://signet7.io/#organization",
       "name": "Signet7",
+      "alternateName": ["Akasha", "Signet 7"],
       "url": "https://signet7.io/",
       "logo": "https://signet7.io/assets/signet7-logo-mark.png",
       "email": "customerservice@signet7.io"

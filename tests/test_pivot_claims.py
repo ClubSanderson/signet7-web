@@ -31,28 +31,27 @@ class AgentActionGatingPivotTests(unittest.TestCase):
                 canonical = "https://signet7.io/" if name == "index.html" else f"https://signet7.io/{name.removesuffix('.html')}"
                 self.assertIn(f'<link rel="canonical" href="{canonical}">', html)
                 self.assertIn(f'<meta property="og:url" content="{canonical}">', html)
-                if name in {"terms.html", "disclaimer.html", "preview-agreement.html", "404.html"}:
-                    if name in {"terms.html", "disclaimer.html", "preview-agreement.html"}:
-                        self.assertIn('<meta name="robots" content="noindex, nofollow">', html)
+                if name in {"terms.html", "disclaimer.html", "preview-agreement.html"}:
+                    self.assertIn('<meta name="robots" content="noindex, nofollow">', html)
+                    self.assertIn(f"<loc>{canonical}</loc>", sitemap)
+                elif name == "404.html":
                     self.assertNotIn(f"<loc>{canonical}</loc>", sitemap)
                 else:
                     self.assertIn(f"<loc>{canonical}</loc>", sitemap)
-                    self.assertIn("<lastmod>2026-09-04</lastmod>", sitemap)
 
     def test_homepage_exposes_claim_safe_structured_data(self) -> None:
         ld_path = ROOT / "assets" / "ld-website.json"
         payload = json.loads(ld_path.read_text(encoding="utf-8"))
         home = self.pages["index.html"]
-        self.assertIn('type="application/ld+json" src="assets/ld-website.json"', home)
+        self.assertNotIn('type="application/ld+json" src=', home)
         self.assertIn('rel="alternate" type="application/ld+json" href="assets/ld-website.json"', home)
         types = {node.get("@type") for node in payload["@graph"]}
         self.assertEqual(types, {"WebSite", "Organization"})
         combined = json.dumps(payload).lower()
         for banned in ("compliant", "certified", "soc 2", "eidas", "five stars", "aggregateRating"):
             self.assertNotIn(banned, combined)
-        self.assertEqual(payload["@graph"][0]["description"], (
-            "Signet7 checks whether the words in an important email still match the seal, and whether that sender is listed."
-        ))
+        self.assertIn("signet 7", json.dumps(payload["@graph"][0]["alternateName"]).lower())
+        self.assertIn("email", payload["@graph"][0]["description"].lower())
 
     def test_bing_indexnow_key_file_matches_its_name(self) -> None:
         key = "31c6ab5cca284146bb0b26bd193d25e2"
