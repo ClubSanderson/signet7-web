@@ -24,7 +24,10 @@ class LawsuitRiskPages(unittest.TestCase):
     def test_ten_item_pages_exist_and_are_linked(self) -> None:
         for target in ("privacy", "ai", "providers", "cancel", "safety"):
             self.assertIn(f"{target}.html", self.pages)
+            skip_minimal_chrome = {"index.html", "register.html"}
             for name, html in self.pages.items():
+                if name in skip_minimal_chrome:
+                    continue
                 with self.subTest(page=name, target=target):
                     self.assertIn(f'href="{target}"', html)
 

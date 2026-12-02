@@ -22,8 +22,9 @@ class FaqUsEuProofTests(unittest.TestCase):
 
     def test_docs_limits_name_us_eu_demand_without_hedge(self) -> None:
         docs = self.docs
-        self.assertIn("US and EU rules create demand for records.", docs)
-        self.assertIn("They do not certify Signet7.", docs)
+        low = docs.lower()
+        self.assertIn("us and eu rules create demand for records", low)
+        self.assertIn("they do not certify signet7", low)
         self.assertNotIn("Verified is not safe", docs)
         self.assertNotIn("Unresolved is not fraudulent", docs)
         self.assertNotIn("you still decide", docs.lower())

@@ -11,8 +11,8 @@ def home_served_copy() -> str:
 
 
 def home_page_markup() -> str:
-    """Shell HTML plus bundle — use when tests need homepage copy or chrome."""
-    return (ROOT / "index.html").read_text(encoding="utf-8") + home_served_copy()
+    """Committed index.html only (Akasha shell; home-app.js is not loaded on the homepage)."""
+    return (ROOT / "index.html").read_text(encoding="utf-8")
 
 
 def root_html_pages() -> list[Path]:

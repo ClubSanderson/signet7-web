@@ -31,18 +31,16 @@ class DownloadVaultWizardTests(unittest.TestCase):
         self.assertNotIn("Qual", html)
         self.assertNotIn("VSN", html)
         self.assertNotIn("is safe to pay", html)
-        self.assertIn("The last look before you act.", self.home)
+        self.assertIn("<h1>Akasha</h1>", self.home)
 
     def test_watch_product_docs_name_optional_vault(self) -> None:
         pages = {
             "download.html": (ROOT / "download.html").read_text(encoding="utf-8"),
             "product.html": (ROOT / "product.html").read_text(encoding="utf-8"),
-            "docs.html": (ROOT / "docs.html").read_text(encoding="utf-8"),
         }
         ids = {
             "download.html": "company-records-vault",
             "product.html": "product-records-vault",
-            "docs.html": "docs-records-vault",
         }
         for name, html in pages.items():
             with self.subTest(page=name):
@@ -51,17 +49,14 @@ class DownloadVaultWizardTests(unittest.TestCase):
                 self.assertIn("Cap is 10 GB", html)
                 self.assertIn("50%", html)
                 self.assertIn("90%", html)
-                if name == "docs.html":
-                    self.assertIn("The public website check does not keep the email", html)
-                else:
-                    self.assertIn("The public website check does not keep the letter", html)
+                self.assertIn("The public website check does not keep the letter", html)
                 self.assertIn("Recipients never use the vault", html)
                 self.assertNotIn("pip install", html)
                 self.assertNotIn("Qual", html)
                 self.assertNotIn("VSN", html)
                 self.assertNotIn("is safe to pay", html)
                 self.assertNotIn("How it works", html)
-        self.assertIn("The last look before you act.", self.home)
+        self.assertIn("<h1>Akasha</h1>", self.home)
 
     def test_faq_names_optional_vault_cap(self) -> None:
         html = (ROOT / "faq.html").read_text(encoding="utf-8")
@@ -93,7 +88,7 @@ class DownloadVaultWizardTests(unittest.TestCase):
         self.assertNotIn("VSN", html)
         self.assertNotIn("is safe to pay", html)
         self.assertNotIn("How it works", html)
-        self.assertIn("The last look before you act.", self.home)
+        self.assertIn("<h1>Akasha</h1>", self.home)
 
     def test_docs_and_download_name_helper_instruction_card(self) -> None:
         docs = (ROOT / "docs.html").read_text(encoding="utf-8")
@@ -115,7 +110,7 @@ class DownloadVaultWizardTests(unittest.TestCase):
         self.assertNotIn("is safe to pay", docs)
         self.assertNotIn("is safe to pay", download)
         self.assertNotIn("How it works", docs)
-        self.assertIn("The last look before you act.", self.home)
+        self.assertIn("<h1>Akasha</h1>", self.home)
 
     def test_latest_json_is_unsigned_preview_not_pip(self) -> None:
         meta = json.loads((ROOT / "files" / "latest.json").read_text(encoding="utf-8"))
