@@ -298,7 +298,7 @@ class AgentActionGatingPivotTests(unittest.TestCase):
         self.assertIn("check the email that asks you to act", check)
         self.assertIn("this brochure site cannot run that check", check)
         self.assertIn("this brochure does not run the check", check)
-        self.assertIn("no seal is ordinary mail", check)
+        self.assertIn("unknown means no seal was found", check)
         self.assertIn("will not say a message is safe", check)
         self.assertIn("/email/verify", check)
         self.assertNotIn("no install for the other side", check)
@@ -848,9 +848,16 @@ class ContentSecurityPolicy(unittest.TestCase):
         self.assertIn("Look up a company", page)
         self.assertIn("Listing lookup", page)
 
+    def test_docs_nav_uses_direct_faq_and_security_links(self) -> None:
+        nav = self.pages["docs.html"].split('<nav class="site-nav"', 1)[1].split("</nav>", 1)[0]
+        self.assertRegex(nav, r'href="/faq">FAQ</a>')
+        self.assertRegex(nav, r'href="/security">Trust &amp; security</a>')
+        self.assertNotIn('href="/#/faq"', nav)
+        self.assertNotIn('href="/#/security"', nav)
+
     def test_docs_page_does_not_whisper_then_you_decide(self) -> None:
         page = self.pages["docs.html"]
-        self.assertIn("Matched, unmatched, or unknown.", page)
+        self.assertIn("Verified, Not Verified, or Unknown.", page)
         self.assertNotIn("then you decide", page.lower())
         self.assertNotIn("you still decide", page.lower())
         self.assertNotIn("permission to pay", page.lower())
@@ -861,7 +868,7 @@ class ContentSecurityPolicy(unittest.TestCase):
         self._assert_page_does_not_name_vsn(check)
         self.assertIn("https://verify.signet7.io/vsn", check)
         self.assertIn("Listed for this address", check)
-        self.assertIn("No seal is ordinary mail", check)
+        self.assertIn("Unknown means no seal was found", check)
         self.assertNotIn("then you decide", check.lower())
         self.assertNotIn("you still decide", check.lower())
         self.assertNotIn("permission to pay", check.lower())
@@ -879,7 +886,7 @@ class ContentSecurityPolicy(unittest.TestCase):
     def test_how_page_does_not_whisper_permission_to_pay(self) -> None:
         how = self.pages["check.html"]
         self._assert_page_does_not_name_vsn(how)
-        self.assertIn("No seal is ordinary mail", how)
+        self.assertIn("Unknown means no seal was found", how)
         self.assertIn("Checking does not create a seal", how)
         self.assertNotIn("permission to pay", how.lower())
         self.assertIn("Check the email that asks you to act.", how)

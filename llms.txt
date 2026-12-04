@@ -16,12 +16,12 @@ Akasha is the name on the front door. The company is Signet7.
 ## What a check answers
 Signet7 checks whether the words in an important email still match the seal, and whether that sender is listed.
 The other person checks on the website. They install nothing.
-You keep the file. Nobody else can open the upload. It is checked, then deleted. Signet7 does not keep a copy.
+Your file stays yours. We check it, then delete it—we don't hold on to it.
 
 ## Words on a result
-Words match: what you are reading is exactly what the sender signed.
-Words do not match: the wording changed after it was signed. A forward or a mailing-list footer can do that. It is not a verdict.
-No seal: ordinary email with no signature to compare against. Not an accusation by itself.
+Verified: the email's words match what was sealed (and the sender address is listed where that check applies).
+Not Verified: the words do not match what was sealed. A forward or a mailing-list footer can do that. It is not a fraud verdict.
+Unknown: no seal was found or Signet7 cannot check this message. Not an accusation by itself.
 Listed: the sender's address is one Signet7 has on record for that organization.
 
 ## What is not claimed

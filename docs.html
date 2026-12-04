@@ -9,16 +9,16 @@
  <meta http-equiv="X-Content-Type-Options" content="nosniff">
  <link rel="canonical" href="https://signet7.io/docs">
  <meta property="og:title" content="Docs | Signet7 — check an email hasn't changed">
- <meta property="og:description" content="Check if an email is authentic and hasn't been changed. No account or installation required.">
+ <meta property="og:description" content="Check whether a sealed email's words still match. No account or installation required.">
  <meta property="og:site_name" content="Signet7">
  <meta property="og:type" content="website">
  <meta property="og:url" content="https://signet7.io/docs">
  <meta property="og:image" content="https://signet7.io/og.jpg">
  <meta name="twitter:card" content="summary_large_image">
  <meta name="twitter:title" content="Docs | Signet7 — check an email hasn't changed">
- <meta name="twitter:description" content="Check if an email is authentic and hasn't been changed. No account or installation required.">
+ <meta name="twitter:description" content="Check whether a sealed email's words still match. No account or installation required.">
  <meta name="twitter:image" content="https://signet7.io/og.jpg">
- <meta name="description" content="Check if an email is authentic and hasn't been changed. No account or installation required.">
+ <meta name="description" content="Check whether a sealed email's words still match. No account or installation required.">
  <meta name="theme-color" content="#050608">
  <title>Docs | Signet7 — check an email hasn't changed</title>
  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -41,9 +41,9 @@
  <button type="button" class="drop-btn" aria-expanded="false">About</button>
  <div class="drop-menu">
  <a href="/about">Meet the Team</a>
- <a href="/#/faq">FAQ</a>
+ <a href="/faq">FAQ</a>
  <a href="https://account.signet7.io/pricing">Pricing</a>
- <a href="/#/security">Trust &amp; security</a>
+ <a href="/security">Trust &amp; security</a>
  </div>
  </div>
  </nav>
@@ -103,7 +103,7 @@
  <section class="page-hero">
  <div class="container">
  <h1>Email Security Made Simple</h1>
- <p class="hero-copy">Signet7 adds a digital signature to your important emails so recipients can verify they're authentic and haven't been tampered with. Think of it as a "wax seal" for digital messages.</p>
+ <p class="hero-copy">Signet7 seals important emails so recipients can check whether the words still match what was signed. Think of it as a wax seal for digital messages.</p>
  <div class="hero-actions">
  <a href="#verify" class="button button-primary">Check an Email (30 seconds)</a>
  <a href="#setup-sender" class="button button-secondary">Secure My Emails</a>
@@ -122,7 +122,7 @@
  <div class="scope-icon">🔍</div>
  <div class="scope-content">
  <b>I received an email to verify</b>
- <span>Check if an email is authentic and hasn't been tampered with. No setup required, takes 30 seconds, always free.</span>
+ <span>Check whether a sealed email's words still match. No setup required, takes 30 seconds. Verify stays free.</span>
  <a href="#verify" class="scope-action">Check now →</a>
  </div>
  </div>
@@ -151,7 +151,7 @@
  <section class="section" id="verify">
  <div class="container">
  <h2>Check an Email</h2>
- <p class="section-intro">Check if an email is authentic and hasn't been changed. No account or installation required.</p>
+ <p class="section-intro">Check whether a sealed email's words still match. No account or installation required.</p>
  
  <div class="step-grid">
  <div class="step-card">
@@ -180,28 +180,28 @@
  <div class="result-item verified">
  <span class="result-icon">✅</span>
  <div>
- <strong>Verified:</strong> The email is authentic and unchanged since it was signed.
+ <strong>Verified:</strong> The email's words match what was sealed (and the sender address is listed where that check applies).
  </div>
  </div>
  <div class="result-item warning">
  <span class="result-icon">⚠️</span>
  <div>
- <strong>Not Verified:</strong> Either the email wasn't signed or has been modified.
+ <strong>Not Verified:</strong> The words do not match what was sealed.
  </div>
  </div>
  <div class="result-item unknown">
  <span class="result-icon">❓</span>
  <div>
- <strong>Unknown:</strong> Signature exists but sender identity can't be confirmed.
+ <strong>Unknown:</strong> No seal was found or Signet7 cannot check this message.
  </div>
  </div>
  </div>
- <p><strong>Sender verification:</strong> Listed, Not listed, or Listing doesn't match this address - these results help you understand sender authenticity.</p>
- <p><strong>Verification status:</strong> Matched, unmatched, or unknown.</p>
+ <p><strong>Sender verification:</strong> Listed, Not listed, or Listing doesn't match this address — whether the signing key is on record for that organization.</p>
+ <p><strong>Verification status:</strong> Verified, Not Verified, or Unknown.</p>
  </div>
 
  <div class="verify-important">
- <p><strong>Important:</strong> Signet7 tells you if an email has been tampered with, but doesn't tell you if the content is safe, authorized, or trustworthy. Always use your judgment when acting on email content.</p>
+ <p><strong>Important:</strong> Signet7 reports whether words match the seal and whether the sender is listed. It does not tell you if the content is safe, authorized, or trustworthy. Always use your judgment when acting on email content.</p>
  </div>
  </div>
  </section>
@@ -348,11 +348,10 @@
  <span class="time-badge">⏱️ Setup time: ~20 minutes</span>
  </div>
 
- <h3>Step 1: Create your account and get credentials</h3>
+ <h3>Step 1: Create your company account</h3>
  <ol>
  <li>Create your Signet7 account at <a href="https://account.signet7.io/account">account.signet7.io/account</a></li>
- <li>Copy your sender token from the one-time email Signet7 sends after sign-in (not from the company account page)</li>
- <li>Name that work email in the Signet7 app. The mailbox password stays in the app. This website never asks for it.</li>
+ <li>Registration includes a 90-day introduction for outbound sealing. After that period, sealing ends and Verify stays free.</li>
  <li><strong>For Microsoft 365 users:</strong> Your IT team may need to set up Microsoft Entra integration</li>
  </ol>
 
@@ -361,13 +360,19 @@
  <li>Go to the <a href="download">Download page</a> and get the desktop app</li>
  <li>On a Mac, if Gatekeeper blocks the first launch, follow <a href="download#mac-first-open">Opening Signet7 on a Mac (first time)</a> before you continue</li>
  <li>Extract the zip file and run the Signet7 application</li>
- <li>Configure your email settings in the left panel</li>
- <li>Paste the sender token into the Signet7 app. Name the work email there. The mailbox password stays in the app.</li>
- <li>Click <strong>Save this company inbox</strong></li>
- <li>Verify the footer shows <strong>Listening on 127.0.0.1:2525</strong> (see <a href="#apple-mail">Apple Mail</a> for a screenshot)</li>
  </ol>
 
- <h3>Step 3: Configure your email client</h3>
+ <h3>Step 3: Save your company inbox in Signet7 desktop</h3>
+ <ol>
+ <li>Open <strong>Company Inbox</strong> in Signet7 desktop.</li>
+ <li><strong>Primary (Mac and Windows):</strong> Click <strong>Connect to Signet7</strong>, finish approval in the browser at <a href="https://account.signet7.io/account">account.signet7.io</a>, and let the app store the credential in your OS keychain.</li>
+ <li><strong>Fallback:</strong> Paste a sender token from the one-time email Signet7 sends after sign-in (not from the company account page).</li>
+ <li>Name the work email in the app. The mailbox password stays in the app. This website never asks for it.</li>
+ <li>Click <strong>Save this company inbox</strong>.</li>
+ <li>Verify the footer shows <strong>Listening on 127.0.0.1:2525</strong> (see <a href="#apple-mail">Apple Mail</a> for a screenshot).</li>
+ </ol>
+
+ <h3>Step 4: Configure your email client</h3>
  
  <h4>For Outlook Desktop:</h4>
  <ol>
@@ -430,7 +435,7 @@
  <p class="docs-note">Mail may show “Unable to verify account name or password” while saving outgoing <code>127.0.0.1</code>. If incoming IMAP is correct, dismiss it and send a test. Connection Doctor lists Gmail IMAP first — search the log for <code>127.0.0.1</code> or <code>2525</code>.</p>
 
  <h3>Step 3: Confirm Signet7 desktop is listening</h3>
- <p>In Signet7 desktop, open <strong>Company Inbox</strong>, fill the company inbox fields, and click <strong>Save this company inbox</strong>. The sidebar footer must show <strong>Listening on 127.0.0.1:2525</strong> before you send from Mail.</p>
+ <p>In Signet7 desktop, open <strong>Company Inbox</strong>. Click <strong>Connect to Signet7</strong> and finish browser approval at <a href="https://account.signet7.io/account">account.signet7.io</a> (Mac stores the token in the keychain), or paste a sender token if you use the fallback path. Name the company inbox, click <strong>Save this company inbox</strong>, and confirm the sidebar footer shows <strong>Listening on 127.0.0.1:2525</strong> before you send from Mail.</p>
  <figure class="docs-figure">
  <img src="assets/docs-signet7-mailbox-helper.png" width="1718" height="1584" alt="Signet7 Desktop Company Inbox screen with footer Listening on 127.0.0.1:2525">
  <figcaption>After <strong>Save this company inbox</strong>, confirm the footer: <strong>Listening on 127.0.0.1:2525</strong>. Mail sends through that listener on this computer.</figcaption>
@@ -441,7 +446,7 @@
  <section class="section" id="setup-account">
  <div class="container">
  <h2>Create Your Signet7 Account</h2>
- <p class="section-intro">Set up your free account to start signing emails. No credit card required.</p>
+ <p class="section-intro">Register your work email for a company account. Registration includes a 90-day introduction for outbound sealing. After that period, sealing ends and Verify stays free.</p>
 
  <div class="step-grid">
  <div class="step-card">
@@ -578,17 +583,17 @@
  <div class="tech-grid">
  <div class="tech-card">
  <h3>🔏 Digital Signatures</h3>
- <p>Signet7 creates a cryptographic signature for each email that proves authenticity and detects tampering.</p>
+ <p>Signet7 creates a cryptographic seal for each email. A check reports Verified when the words still match what was sealed.</p>
  </div>
 
  <div class="tech-card">
  <h3>🔗 Sender Verification</h3>
- <p>Recipients can verify that emails actually came from the claimed sender and haven't been modified.</p>
+ <p>Recipients can check whether the words still match the seal and whether the sender address is listed.</p>
  </div>
 
  <div class="tech-card">
- <h3>🛡️ Tamper Detection</h3>
- <p>Any changes to the email content, subject, or attachments after signing will be detected during verification.</p>
+ <h3>🛡️ After signing</h3>
+ <p>Any changes to the email content, subject, or attachments after sealing show as <strong>Not Verified</strong> when someone checks.</p>
  </div>
  </div>
 
@@ -653,6 +658,11 @@
  <li>Check that the email hasn't been forwarded or modified</li>
  <li>Ensure you're using the correct file type</li>
  </ul>
+ </div>
+
+ <div class="trouble-card">
+ <h3>🪟 Windows SmartScreen on first launch</h3>
+ <p>Windows SmartScreen and Mac Gatekeeper will ask extra clicks because we have not finished signing the app yet.</p>
  </div>
 
  <div class="trouble-card">
@@ -749,7 +759,7 @@
 
  <footer class="site-footer">
  <div class="container footer-grid">
- <div><strong>Signet7</strong><p>Signet7 proves an important email has not been altered before anyone acts on it.</p><p>© 2026 Signet7 All rights reserved, All wrongs revenged.</p></div>
+ <div><strong>Signet7</strong><p>Signet7 reports whether the words in a sealed email still match the seal and whether the sender is listed.</p><p>© 2026 Signet7 All rights reserved, All wrongs revenged.</p></div>
  <div><a href="privacy">Privacy</a><a href="trust-center">Trust center</a><a href="ai">AI use</a><a href="providers">Data providers</a><a href="drawings">Drawings</a><a href="cancel">Cancel</a><a href="safety">Safety</a><a href="terms">Terms</a><a href="disclaimer">Disclaimer</a><a href="contact">Contact</a><a href="feedback">Feedback</a></div>
  <div><p>Email check and company accounts are available.</p></div>
  </div>

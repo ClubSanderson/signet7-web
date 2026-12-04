@@ -228,7 +228,7 @@ class SiteCrawlHardeningTests(unittest.TestCase):
         home = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn('id="plain-words"', faq)
         self.assertNotIn('id="plain-words"', home)
-        self.assertIn("it is not a verdict", faq)
+        self.assertIn("fraud verdict", faq)
 
     def test_programs_plate_is_marked_a_draft_and_carries_no_amount(self) -> None:
         programs = (ROOT / "programs.html").read_text(encoding="utf-8")

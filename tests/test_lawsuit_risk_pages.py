@@ -37,7 +37,7 @@ class LawsuitRiskPages(unittest.TestCase):
         self.assertIn("Data we collect", privacy)
         self.assertIn("raw email", privacy.lower())
         self.assertIn("samuel.sanderson@signet7.io", privacy)
-        self.assertIn("Justin D. Daines", privacy)
+        self.assertNotIn("Daines", privacy)
         self.assertNotIn("justin.daines@signet7.io", privacy)
         self.assertNotIn("George T. Terris II", privacy)
         self.assertIn("We do not sell personal data", privacy)
@@ -45,15 +45,20 @@ class LawsuitRiskPages(unittest.TestCase):
         self.assertNotIn("Not a final privacy policy", privacy)
         self.assertNotIn("[DECISION]", privacy)
 
+    def test_public_html_does_not_name_daines(self) -> None:
+        for name, html in self.pages.items():
+            with self.subTest(page=name):
+                self.assertNotIn("Daines", html)
+
     def test_public_pages_do_not_name_private_team_contacts(self) -> None:
         combined = "\n".join(self.pages.values())
-        self.assertIn("Justin D. Daines", self.pages["about.html"])
+        self.assertNotIn("Daines", self.pages["about.html"])
         self.assertNotIn("justin.daines@signet7.io", combined)
         self.assertNotIn("george@eaglevisionseo.com", combined)
         self.assertNotIn("George T. Terris II", combined)
         self.assertNotIn("George.Terris@signet7.io", combined)
         about = self.pages["about.html"]
-        self.assertIn("CO-Founder", about)
+        self.assertNotIn("CO-Founder", about)
         self.assertNotIn("Josh S. Riley", about)
         self.assertNotIn("josh.riley@signet7.io", about)
         self.assertNotIn("Josh S. Riley", self.pages["privacy.html"])
