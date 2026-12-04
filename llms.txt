@@ -16,7 +16,7 @@ Akasha is the name on the front door. The company is Signet7.
 ## What a check answers
 Signet7 checks whether the words in an important email still match the seal, and whether that sender is listed.
 The other person checks on the website. They install nothing.
-You keep the file. It is checked, then deleted. Signet7 does not keep a copy.
+Your file stays yours. We check it, then delete it—we don't hold on to it.
 
 ## Words on a result
 Verified: the email's words match what was sealed (and the sender address is listed where that check applies).

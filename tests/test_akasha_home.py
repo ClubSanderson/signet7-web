@@ -40,9 +40,13 @@ class AkashaHomeTests(unittest.TestCase):
         self.assertIn("© 2026 Signet7. All rights reserved.", self.home)
         self.assertNotIn("All wrongs revenged", self.home)
 
-    def test_home_does_not_claim_nobody_else_can_open_upload(self) -> None:
-        self.assertNotIn("Nobody else can open the upload", self.home)
+    def test_home_upload_copy_is_plain_not_absolute(self) -> None:
+        phrase = "Your file stays yours. We check it, then delete it—we don't hold on to it."
         llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
-        self.assertNotIn("Nobody else can open the upload", llms)
+        self.assertIn(phrase, self.home)
+        self.assertIn(phrase, llms)
+        combined = self.home + llms
+        self.assertNotIn("Nobody else can open the upload", combined)
+        self.assertNotIn("does not keep a copy", combined.lower())
         self.assertIn("Akasha by Signet7", self.home)
         self.assertIn("<h1>Akasha</h1>", self.home)
