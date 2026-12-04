@@ -37,5 +37,12 @@ class AkashaHomeTests(unittest.TestCase):
         self.assertNotIn("site-footer", self.home)
 
     def test_footer_rights_line(self) -> None:
-        self.assertIn("© 2026 Signet7", self.home)
-        self.assertIn("All wrongs revenged", self.home)
+        self.assertIn("© 2026 Signet7. All rights reserved.", self.home)
+        self.assertNotIn("All wrongs revenged", self.home)
+
+    def test_home_does_not_claim_nobody_else_can_open_upload(self) -> None:
+        self.assertNotIn("Nobody else can open the upload", self.home)
+        llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
+        self.assertNotIn("Nobody else can open the upload", llms)
+        self.assertIn("Akasha by Signet7", self.home)
+        self.assertIn("<h1>Akasha</h1>", self.home)
