@@ -13,18 +13,18 @@
     },
     {
       "@type": "Question",
-      "name": "What does words match mean?",
+      "name": "What does Verified mean?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The protected words still match the seal. Signet7 does not approve payment, scan for viruses, or name the person at the keyboard."
+        "text": "The email's words match what was sealed. Signet7 does not approve payment, scan for viruses, or name the person at the keyboard."
       }
     },
     {
       "@type": "Question",
-      "name": "What does no seal mean?",
+      "name": "What does Unknown mean?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ordinary mail. Checking does not stamp a new seal. Unknown or unsealed is not an attack by itself."
+        "text": "No seal was found or Signet7 cannot check this message. Checking does not stamp a new seal. Unknown is not an attack by itself."
       }
     },
     {

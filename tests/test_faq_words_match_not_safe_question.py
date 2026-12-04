@@ -16,10 +16,10 @@ class FaqWordsMatchNotSafeQuestionTests(unittest.TestCase):
         self.assertNotIn("is it safe?", faq.lower())
         self.assertNotIn("If the words match, is it safe?", faq)
 
-    def test_faq_says_what_words_match_means(self) -> None:
+    def test_faq_says_what_verified_means(self) -> None:
         faq = self.faq
-        self.assertIn("What does words match mean?", faq)
-        self.assertIn("The protected words still match the seal.", faq)
+        self.assertIn("What does Verified mean?", faq)
+        self.assertIn("words match what was sealed", faq)
         self.assertIn("does not approve payment", faq)
 
     def test_faq_words_match_stays_claim_safe(self) -> None:

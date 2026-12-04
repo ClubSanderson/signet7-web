@@ -9,10 +9,10 @@
  is required before any verification surface is hosted on this domain. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"><meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="X-Content-Type-Options" content="nosniff">
  <title>FAQ | Signet7</title>
- <meta name="description" content="Plain answers: what to do with an important email, what words match and no seal mean, and whether you write mail inside Signet7.">
+ <meta name="description" content="Plain answers: what to do with an important email, what Verified, Not Verified, and Unknown mean, and whether you write mail inside Signet7.">
  <meta name="theme-color" content="#050608">
  <meta property="og:title" content="FAQ | Signet7">
- <meta property="og:description" content="Plain answers: what to do with an important email, what words match and no seal mean, and whether you write mail inside Signet7.">
+ <meta property="og:description" content="Plain answers: what to do with an important email, what Verified, Not Verified, and Unknown mean, and whether you write mail inside Signet7.">
  <meta property="og:site_name" content="Signet7">
  <meta property="og:type" content="website">
  <meta property="og:url" content="https://signet7.io/faq">
@@ -24,7 +24,7 @@
  <script type="application/ld+json" src="assets/ld-faq.json"></script>
  <meta name="twitter:card" content="summary_large_image">
  <meta name="twitter:title" content="FAQ | Signet7">
- <meta name="twitter:description" content="Plain answers: what to do with an important email, what words match and no seal mean, and whether you write mail inside Signet7.">
+ <meta name="twitter:description" content="Plain answers: what to do with an important email, what Verified, Not Verified, and Unknown mean, and whether you write mail inside Signet7.">
  <meta name="twitter:image" content="https://signet7.io/assets/og-image.png?v=20260920d">
 </head>
 <body>
@@ -67,9 +67,9 @@
         <div class="scope-list">
           <div class="scope-row"><b>Email check</b><span>The page where anyone can upload a saved email and get an answer. Free, no account, nothing to install.</span></div>
           <div class="scope-row"><b>Seal</b><span>The tamper-evident digital signature Signet7 adds to an email. Change one character and the seal no longer matches.</span></div>
-          <div class="scope-row"><b>Words match</b><span>What you are reading is exactly what the sender signed. Nobody altered it in transit.</span></div>
-          <div class="scope-row"><b>Words do not match</b><span>The wording changed after it was signed. A forward or a mailing-list footer can do that, so it is not a verdict.</span></div>
-          <div class="scope-row"><b>No seal</b><span>Ordinary email with no signature to compare against. Common, and not an accusation by itself.</span></div>
+          <div class="scope-row"><b>Verified</b><span>The email's words match what was sealed (and the sender address is listed where that check applies).</span></div>
+          <div class="scope-row"><b>Not Verified</b><span>The words do not match what was sealed. A forward or a mailing-list footer can do that, so it is not a fraud verdict.</span></div>
+          <div class="scope-row"><b>Unknown</b><span>No seal was found or Signet7 cannot check this message. Common, and not an accusation by itself.</span></div>
           <div class="scope-row"><b>Listed</b><span>The sender's address is one Signet7 has on record for that organization.</span></div>
           <div class="scope-row"><b>Signet7 desktop</b><span>An app on one office computer that checks incoming email on the work addresses you name. Recipients are not required to install it.</span></div>
         </div>
@@ -78,8 +78,8 @@
 <section class="section">
  <div class="container">
  <article class="card"><h3>I got an important email. What do I do?</h3><p>Keep the original message. Open <a href="https://verify.signet7.io/email/verify">the check page</a>. Read what Signet7 can prove. You do not check junk. You check the email that asks you to move money or change an account.</p></article>
- <article class="card"><h3>What does words match mean?</h3><p>The protected words still match the seal. Signet7 does not approve payment, scan for viruses, or name the person at the keyboard.</p></article>
- <article class="card"><h3>What does no seal mean?</h3><p>Ordinary mail. Checking does not stamp a new seal. Unknown or unsealed is not an attack by itself.</p></article>
+ <article class="card"><h3>What does Verified mean?</h3><p>The email's words match what was sealed. Signet7 does not approve payment, scan for viruses, or name the person at the keyboard.</p></article>
+ <article class="card"><h3>What does Unknown mean?</h3><p>No seal was found or Signet7 cannot check this message. Checking does not stamp a new seal. Unknown is not an attack by itself.</p></article>
  <article class="card"><h3>Do I write email inside Signet7?</h3><p>No. Write in Outlook, Apple Mail, or Thunderbird. Same on Windows and Mac. If you opt in, Signet7 can cryptographically seal the message you already wrote. See <a href="scenarios">the living scenarios</a>.</p></article>
  <article class="card"><h3>What does Signet7 desktop do?</h3><p>Signet7 desktop sits on the named company inboxes you connect — typically AP, payroll, legal. Not the desktop app on every staff laptop. Ordinary mail stays quiet. It shouts if a seal is torn, a named vendor arrives unsealed, or a listing doesn’t match this address. Signet7 desktop does not send. Optional sealing of outgoing mail is the other job in that same window. Recipients are not required to install it. Anyone still uses the check page on any device.</p></article>
  <article class="card"><h3>Why do I have to go to a website for every check?</h3><p>The website is the no-install door. If that is all you use, each important email is a trip to that page. After a company account, pin the Outlook pane so changing mail re-checks. Signet7 desktop does that trip for named company inboxes. Recipients are still not required to install.</p></article>

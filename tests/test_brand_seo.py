@@ -70,9 +70,9 @@ class BrandSeoMetadataTests(unittest.TestCase):
         self.assertIn("<loc>https://signet7.io/</loc><lastmod>2026-12-02</lastmod>", self.sitemap)
         self.assertNotIn("googled2cf3c6d0c5a81c5", self.sitemap)
 
-    def test_faq_meta_uses_words_match_and_no_seal(self) -> None:
+    def test_faq_meta_uses_verified_wording(self) -> None:
         faq = (ROOT / "faq.html").read_text(encoding="utf-8")
-        snippet = "what words match and no seal mean"
+        snippet = "what Verified, Not Verified, and Unknown mean"
         self.assertIn(f'meta name="description" content="Plain answers: what to do with an important email, {snippet}', faq)
 
 

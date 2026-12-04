@@ -38,6 +38,16 @@ class MacFirstOpenDocsTests(unittest.TestCase):
         self.assertIn('href="download#mac-first-open"', self.docs)
         self.assertIn('href="download#mac-first-open"', self.faq)
 
+    def test_docs_desktop_prefers_connect_to_signet7(self) -> None:
+        self.assertIn("Connect to Signet7", self.docs)
+        self.assertIn("keychain", self.docs.lower())
+        self.assertIn("Fallback", self.docs)
+
+    def test_docs_troubleshooting_mentions_smartscreen(self) -> None:
+        troubleshooting = self.docs.split('id="troubleshooting"', 1)[1][:4000]
+        self.assertIn("Windows SmartScreen", troubleshooting)
+        self.assertIn("have not finished signing the app yet", troubleshooting)
+
 
 if __name__ == "__main__":
     unittest.main()
