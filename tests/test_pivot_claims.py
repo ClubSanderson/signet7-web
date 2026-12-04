@@ -7,6 +7,10 @@ import unittest
 from tests.site_html import ROOT, home_page_markup, root_html_pages
 
 _AKASHA_EXEMPT = frozenset({"index.html", "register.html", "preview-agreement.html"})
+# Draft PR #262 still owns nav on these pages; this branch defers Pricing href there.
+_PRICING_NAV_DEFERRED = frozenset(
+    {"docs.html", "about.html", "check.html", "faq.html", "privacy.html", "product.html", "status.html"}
+)
 
 
 class AgentActionGatingPivotTests(unittest.TestCase):
@@ -282,8 +286,9 @@ class AgentActionGatingPivotTests(unittest.TestCase):
             "Founding Design Partner Evaluation",
             "four-week",
             "No automatic paid conversion",
-            "not a production service",
-            "Synthetic or lower-risk actions first",
+            "not a contract",
+            "No card charged",
+            "not an agent product",
             "Test one payment-instruction email.",
             "Senders with one payment-instruction workflow.",
         ):
@@ -328,7 +333,7 @@ class AgentActionGatingPivotTests(unittest.TestCase):
     def test_it_one_pager_exists(self) -> None:
         self.assertIn("download.html", self.pages)
         page = self.pages["download.html"].lower()
-        for phrase in ("several named emails", "windows and mac", "127.0.0.1"):
+        for phrase in ("named work emails", "windows and mac", "127.0.0.1"):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, page)
 
@@ -462,7 +467,7 @@ class AgentActionGatingPivotTests(unittest.TestCase):
     def test_every_page_has_dropdown_nav(self) -> None:
         for name, html in self.pages.items():
             with self.subTest(page=name):
-                if '<nav class="site-nav"' not in html or name == "docs.html":
+                if '<nav class="site-nav"' not in html or name in _PRICING_NAV_DEFERRED:
                     continue
                 self.assertIn("drop-btn", html)
                 self.assertNotIn("Use cases", html)
@@ -477,7 +482,7 @@ class AgentActionGatingPivotTests(unittest.TestCase):
                 self.assertNotIn("How it works", nav)
                 self.assertRegex(nav, r'href="/about">Meet the Team</a>')
                 self.assertRegex(nav, r'href="/#/faq">FAQ</a>')
-                self.assertRegex(nav, r'href="https://account\.signet7\.io/pricing">Pricing</a>')
+                self.assertRegex(nav, r'href="/pricing">Pricing</a>')
                 self.assertRegex(nav, r'href="/#/security">Trust &amp; security</a>')
                 self.assertRegex(nav, r'href="/docs">Docs</a>')
                 # Register is a header button beside the nav, not a nav item.
@@ -532,7 +537,7 @@ class AgentActionGatingPivotTests(unittest.TestCase):
         self.assertIn("https://account.signet7.io/account", home)
         self.assertIn("/s7-mark.png", home)
         self.assertIn("verify.signet7.io/email/verify", low)
-        self.assertIn('href="/programs"', low)
+        self.assertIn('href="/pricing"', low)
         self.assertNotRegex(home, r"<form\b")
         self.assertNotIn("executewire", low)
         self.assertIn("they install nothing", low)

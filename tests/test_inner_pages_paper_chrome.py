@@ -23,6 +23,7 @@ INNER = (
 PAPER = INNER + (
     "product.html",
     "programs.html",
+    "pricing.html",
     "download.html",
     "trust-center.html",
 )
