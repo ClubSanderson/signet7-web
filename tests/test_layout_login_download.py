@@ -22,8 +22,9 @@ class LayoutLoginDownloadTests(unittest.TestCase):
         self.assertIn('id="watch-files"', html)
         self.assertIn('id="company-setup-wizard"', html)
         self.assertNotIn('id="unlock-form"', html)
-        self.assertIn("No zip until you register", html)
+        self.assertIn("A file address on this site is not a lock", html)
         self.assertIn("company account", html)
+        self.assertNotIn("No zip until you register", html)
         self.assertNotIn("Email my unlock code", html)
         self.assertNotIn("$12", html)
         self.assertNotIn("$29", html)
@@ -42,7 +43,7 @@ class LayoutLoginDownloadTests(unittest.TestCase):
 
     def test_download_brochure_says_register_then_desk(self) -> None:
         html = self.download
-        self.assertIn("Register first", html)
+        self.assertIn("After you register", html)
         self.assertIn("company account", html)
 
     def test_akasha_home_hero_copy(self) -> None:
